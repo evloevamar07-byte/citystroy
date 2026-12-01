@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТД «Ситистрой» — Производство кровельных материалов, фасады и потолки в Ингушетии</title>
+  <style>
+    :root {
+      --blue: #124d96;
+      --blue-dark: #0c3870;
+      --red: #cf2e2e;
+      --red-dark: #b02222;
+      --bg: #f4f6f9;
+      --white: #ffffff;
+      --ink: #1a202c;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Верхняя служебная полоса (как в Grand Line) */
+    .top-bar {
+      background: #edf1f7;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .top-bar-inner {
+      height: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .top-bar-left, .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .city-item {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Основная шапка */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-main {
+      padding: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--blue) 50%, var(--red) 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-name .c-blue { color: var(--blue); }
+    .logo-name .c-red { color: var(--red); }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn-catalog {
+      background: var(--blue);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .btn-catalog:hover {
+      background: var(--blue-dark);
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 42px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0 42px 0 14px;
+      font-size: 14px;
+      outline: none;
+      background: #f8fafc;
+    }
+
+    .search-box input:focus {
+      border-color: var(--blue);
+      background: #fff;
+    }
+
+    .header-contacts {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .phone-block {
+      text-align: right;
+    }
+
+    .phone-num {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .phone-note {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .btn-wa-sm {
+      background: var(--wa);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-wa-sm:hover {
+      background: var(--wa-dark);
+    }
+
+    /* Полоса категорий */
+    .cat-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-nav-inner {
+      display: flex;
+      gap: 28px;
+      overflow-x: auto;
+      padding: 11px 0;
+      scrollbar-width: none;
+    }
+
+    .cat-nav-inner::-webkit-scrollbar { display: none; }
+
+    .cat-nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: #334155;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+
+    .cat-nav a:hover {
+      color: var(--blue);
+    }
+
+    .cat-nav a.highlight {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    /* Первый экран — сетка баннеров как в Grand Line */
+    .hero-section {
+      padding: 24px 0 32px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    .main-banner {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 360px;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      padding: 40px;
+      color: #fff;
+    }
+
+    .main-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.38;
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 540px;
+    }
+
+    .banner-kicker {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .main-banner h1 {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .main-banner p {
+      font-size: 16px;
+      color: #e2e8f0;
+      margin-bottom: 24px;
+    }
+
+    .banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-red:hover {
+      background: var(--red-dark);
+    }
+
+    .btn-white-outline {
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Правая колонка первого экрана */
+    .side-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .promo-card {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 10px;
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .promo-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+
+    .promo-card h2 {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .promo-card p {
+      font-size: 13.5px;
+      color: #dbeafe;
+      margin-bottom: 16px;
+    }
+
+    .promo-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.45);
+      padding-bottom: 2px;
+      align-self: flex-start;
+    }
+
+    .calc-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+
+    .calc-box h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .calc-box p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-wa-full {
+      display: block;
+      text-align: center;
+      background: var(--wa);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 16px;
+      border-radius: 6px;
+    }
+
+    /* Популярные категории каталога */
+    .catalog-section {
+      padding: 12px 0 48px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .cat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .cat-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 8px 24px rgba(18, 77, 150, 0.08);
+    }
+
+    .cat-img {
+      height: 175px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .cat-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cat-body {
+      padding: 18px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cat-name {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .cat-items {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .cat-action {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    /* Полоса преимуществ */
+    .benefits {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .benefit-item strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .benefit-item span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Подвал */
+    footer {
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Адаптив под телефон */
+    @media (max-width: 960px) {
+      .top-bar, .search-box, .phone-block { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .main-banner { padding: 28px 20px; min-height: 300px; }
+      .main-banner h1 { font-size: 26px; }
+      .catalog-grid { grid-template-columns: 1fr; }
+      .benefits-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+      .btn-catalog { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="city-item">Назрань, Ингушетия</span>
+        <span>Район школы Эллин</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="#catalog">Продукция</a>
+        <a href="#installment">Рассрочка 0%</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container header-main">
+      <a href="#" class="logo">
+        <div class="logo-icon">СС</div>
+        <div class="logo-text">
+          <span class="logo-name"><span class="c-blue">СИТИ</span><span class="c-red">СТРОЙ</span></span>
+          <span class="logo-sub">Торговый дом · Ингушетия</span>
+        </div>
+      </a>
+
+      <a href="#catalog" class="btn-catalog">
+        ☰ Каталог
+      </a>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Поиск: металлочерепица, фасады, потолки...">
+      </div>
+
+      <div class="header-contacts">
+        <div class="phone-block">
+          <a href="tel:+79286996060" class="phone-num">8 (928) 699-60-60</a>
+          <span class="phone-note">Назрань · район школы Эллин</span>
+        </div>
+        <a href="https://wa.me/79286996060?text=%D0%90%D1%81%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B0%D0%BB%D0%B5%D0%B9%D0%BA%D1%83%D0%BC!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%A2%D0%94%20%D0%A1%D0%B8%D1%82%D0%B8%D1%81%D1%82%D1%80%D0%BE%D0%B9.%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%86%D0%B5%D0%BD%D1%8B%20%D0%B8%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B5." target="_blank" class="btn-wa-sm">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="cat-nav">
+    <div class="container cat-nav-inner">
+      <a href="#catalog">Кровля</a>
+      <a href="#catalog">Фасады</a>
+      <a href="#catalog">Потолки</a>
+      <a href="#catalog">МАФ и беседки</a>
+      <a href="#catalog">Комплектующие</a>
+      <a href="#installment" class="highlight">Рассрочка по нормам Ислама 0%</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="main-banner">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Кровельные материалы и фасады">
+          <div class="banner-content">
+            <span class="banner-kicker">Собственное производство в Назрани</span>
+            <h1>Кровельные материалы, фасады и потолки напрямую от производителя</h1>
+            <p>Изготавливаем металл в размер по вашему проекту без переплаты посредникам. Полная комплектация объектов по всей Ингушетии.</p>
+            <div class="banner-actions">
+              <a href="https://wa.me/79286996060?text=%D0%90%D1%81%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B0%D0%BB%D0%B5%D0%B9%D0%BA%D1%83%D0%BC!%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82%20%D0%BA%D1%80%D0%BE%D0%B2%D0%BB%D0%B8%20%D0%B8%20%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%BE%D0%B2." target="_blank" class="btn-red">Рассчитать заказ в WhatsApp</a>
+              <a href="#catalog" class="btn-white-outline">Перейти в каталог</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-cards" id="installment">
+          <div class="promo-card">
+            <div>
+              <div class="promo-tag">Условия оплаты</div>
+              <h2>Рассрочка по нормам Ислама 0%</h2>
+              <p>Оформление на материалы для кровли, фасада и потолков без банковских процентов и скрытых комиссий.</p>
+            </div>
+            <a href="https://wa.me/79286996060?text=%D0%90%D1%81%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B0%D0%BB%D0%B5%D0%B9%D0%BA%D1%83%D0%BC!%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%20%D1%80%D0%B0%D1%81%D1%81%D1%80%D0%BE%D1%87%D0%BA%D0%B8%200%25." target="_blank" class="promo-link">Узнать условия →</a>
+          </div>
+
+          <div class="calc-box">
+            <h3>Есть размеры крыши или фасада?</h3>
+            <p>Пришлите фото чертежа или примерные метры — менеджер посчитает точную смету за 15 минут.</p>
+            <a href="https://wa.me/79286996060?text=%D0%90%D1%81%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B0%D0%BB%D0%B5%D0%B9%D0%BA%D1%83%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%D1%8B%20%D0%BD%D0%B0%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82." target="_blank" class="btn-wa-full">Отправить размеры в WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <h2 class="section-title">Каталог продукции</h2>
+
+        <div class="catalog-grid" id="catalogGrid">
+          <a href="https://wa.me/79286996060?text=%D0%90%D1%81%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B0%D0%BB%D0%B5%D0%B9%D0%BA%D1%83%D0%BC!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D1%8E%D1%82%20%D0%BA%D1%80%D0%BE%D0%B2%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B." target="_blank" class="cat-card" data-title="кровля металлочерепица профнастил фальц">
+            <div class="cat-img">
+              <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80" alt="Кровельные материалы">
+            </div>
+            <div class="cat-body">
+              <div>
+                <div class="cat-name">Кровельные материалы</div>
+                <div class="cat-items">Металлочерепица, профнастил, доборные элементы, водосточные системы</div>
+              </div>
+              <span class="cat-action">Запросить прайс в WhatsApp →</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/79286996060?text=%D0%90%D1%81%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B0%D0%BB%D0%B5%D0%B9%D0%BA%D1%83%D0%BC!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D1%8E%D1%82%20%D1%84%D0%B0%D1%81%D0%B0%D0%B4%D0%BD%D1%8B%D0%B5%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B." target="_blank" class="cat-card" data-title="фасады панели сайдинг облицовка">
+            <div class="cat-img">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="Фасады">
+            </div>
+            <div class="cat-body">
+              <div>
+                <div class="cat-name">Фасады и облицовка</div>
+                <div class="cat-items">Фасадные панели, металлический сайдинг, кассеты и подсистемы</div>
+              </div>
+              <span class="cat-action">Запросить прайс в WhatsApp →</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/79286996060?text=%D0%90%D1%81%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B0%D0%BB%D0%B5%D0%B9%D0%BA%D1%83%D0%BC!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D1%8E%D1%82%20%D0%BF%D0%BE%D1%82%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B." target="_blank" class="cat-card" data-title="потолки реечные дизайнерские">
+            <div class="cat-img">
+              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="Потолки">
+            </div>
+            <div class="cat-body">
+              <div>
+                <div class="cat-name">Потолочные системы</div>
+                <div class="cat-items">Реечные, кассетные и дизайнерские потолки для домов и коммерции</div>
+              </div>
+              <span class="cat-action">Запросить прайс в WhatsApp →</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/79286996060?text=%D0%90%D1%81%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B0%D0%BB%D0%B5%D0%B9%D0%BA%D1%83%D0%BC!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D1%8E%D1%82%20%D0%9C%D0%90%D0%A4%20%D0%B8%20%D0%B1%D0%B5%D1%81%D0%B5%D0%B4%D0%BA%D0%B8." target="_blank" class="cat-card" data-title="маф беседки навесы перголы двор">
+            <div class="cat-img">
+              <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=80" alt="МАФ и беседки">
+            </div>
+            <div class="cat-body">
+              <div>
+                <div class="cat-name">МАФ (беседки и навесы)</div>
+                <div class="cat-items">Современные беседки, перголы и малые архитектурные формы для двора</div>
+              </div>
+              <span class="cat-action">Запросить прайс в WhatsApp →</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/79286996060?text=%D0%90%D1%81%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B0%D0%BB%D0%B5%D0%B9%D0%BA%D1%83%D0%BC!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20%D0%B2%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80." target="_blank" class="cat-card" data-title="производство прокат металл рулоны">
+            <div class="cat-img">
+              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80" alt="Собственное производство">
+            </div>
+            <div class="cat-body">
+              <div>
+                <div class="cat-name">Производство в размер</div>
+                <div class="cat-items">Прокат листа точно под длину ската — минимум обрезков и экономия бюджета</div>
+              </div>
+              <span class="cat-action">Обсудить заказ в WhatsApp →</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/79286996060?text=%D0%90%D1%81%D1%81%D0%B0%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B0%D0%BB%D0%B5%D0%B9%D0%BA%D1%83%D0%BC!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D1%8E%D1%82%20%D0%B4%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D1%8B%D0%B5%20%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D1%8B%20%D0%B8%20%D0%B2%D0%BE%D0%B4%D0%BE%D1%81%D1%82%D0%BE%D0%BA%D0%B8." target="_blank" class="cat-card" data-title="комплектующие водостоки доборные элементы саморезы">
+            <div class="cat-img">
+              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80" alt="Комплектующие">
+            </div>
+            <div class="cat-body">
+              <div>
+                <div class="cat-name">Комплектующие и водостоки</div>
+                <div class="cat-items">Коньки, ветровые планки, снегозадержатели, гидроизоляция и крепёж</div>
+              </div>
+              <span class="cat-action">Запросить прайс в WhatsApp →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="container benefits-grid">
+        <div class="benefit-item">
+          <strong>Собственный цех в Назрани</strong>
+          <span>Изготовление без посредников и затягивания сроков</span>
+        </div>
+        <div class="benefit-item">
+          <strong>Рассрочка по нормам Ислама 0%</strong>
+          <span>Прозрачные условия без банков и переплат</span>
+        </div>
+        <div class="benefit-item">
+          <strong>Точный расчёт по чертежу</strong>
+          <span>Считаем листы и доборы так, чтобы не переплачивать за остатки</span>
+        </div>
+        <div class="benefit-item">
+          <strong>Шоурум у школы Эллин</strong>
+          <span>Можно приехать, потрогать металл и выбрать цвет вживую</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="container footer-inner">
+      <span>ТД «Ситистрой» · г. Назрань, район школы Эллин · 8 (928) 699-60-60</span>
+      <span>Прототип главной страницы (фотографии и позиции каталога заменим на ваши реальные)</span>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.cat-card');
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const text = (card.dataset.title + ' ' + card.textContent).toLowerCase();
+        card.style.display = text.includes(q) ? 'flex' : 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>
